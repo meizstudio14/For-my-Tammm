@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yellow Roses for My Tam</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #fff9e6, #fffdf5);
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.card {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 35px;
+    border-radius: 30px;
+    box-shadow: 0 15px 45px rgba(218, 165, 32, 0.2);
+    animation: float 5s ease-in-out infinite;
+    max-width: 380px;
+    z-index: 1000;
+    border: 2px solid #f9e29b;
+}
+
+.profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid #ffd700;
+    object-fit: cover;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+h1 { color: #b8860b; margin-bottom: 10px; font-size: 24px; }
+p { color: #444; font-size: 16px; line-height: 1.6; font-weight: 500; }
+.bengali-text { font-size: 18px; color: #8b6508; display: block; margin-bottom: 10px; }
+.signature { margin-top: 20px; color: #daa520; font-weight: 600; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+#garden {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Yellow Rose Styling */
+.rose { 
+    position: absolute; 
+    width: 40px; 
+    height: 100px; 
+    animation: sway 4s ease-in-out infinite; 
+    transform-origin: bottom center;
+}
+
+.stem { position: absolute; bottom: 0; left: 18px; width: 3px; height: 70px; background: #2e7d32; }
+.thorn { position: absolute; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 6px solid #2e7d32; left: 18px; }
+
+.flower-head { 
+    position: absolute; 
+    bottom: 65px; 
+    width: 35px; 
+    height: 35px; 
+    background: #ffd700; 
+    border-radius: 50% 50% 10% 10%;
+    z-index: 2;
+}
+
+.petal {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+@keyframes sway {
+    0%, 100% { transform: scale(var(--s)) rotate(-3deg); }
+    50% { transform: scale(var(--s)) rotate(4deg); }
+}
+</style>
+</head>
+<body onclick="startMusic()">
+
+<div class="card">
+    
+    <h1>Yellow Roses for you 💛</h1>
+    <p>
+        <span class="bengali-text">Rag kore na, lokkhi sona, chad er kona. Rag korben toh here jaben!</span>
+        Happy Valentine's Day to my dearest friend, My Tam.
+    </p>
+    <div class="signature">— From your pagla friend ✨</div>
+</div>
+
+<div id="garden"></div>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const garden = document.getElementById('garden');
+    const audio = document.getElementById('bgMusic');
+    
+    function startMusic() {
+        audio.play().catch(e => console.log("Audio play failed:", e));
+    }
+
+    // Create 80 Yellow Roses
+    const colors = ['#ffd700', '#ffec8b', '#fedc56', '#f9d71c'];
+    for (let i = 0; i < 80; i++) {
+        const rose = document.createElement('div');
+        rose.className = 'rose';
+        const xPos = Math.random() * 100; 
+        const yPos = Math.random() * 100;
+        const scale = 0.6 + Math.random() * 0.8;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        
+        rose.style.left = xPos + '%';
+        rose.style.top = yPos + '%';
+        rose.style.setProperty('--s', scale);
+        rose.style.zIndex = Math.floor(yPos);
+        rose.style.animationDelay = (Math.random() * -5) + 's';
+
+        rose.innerHTML = `
+            <div class="stem"></div>
+            <div class="flower-head" style="background:${color}">
+                <div class="petal" style="transform: rotate(0deg)"></div>
+                <div class="petal" style="transform: rotate(72deg)"></div>
+                <div class="petal" style="transform: rotate(144deg)"></div>
+                <div class="petal" style="transform: rotate(216deg)"></div>
+                <div class="petal" style="transform: rotate(288deg)"></div>
+            </div>
+        `;
+        garden.appendChild(rose);
+    }
+</script>
+
+</body>
+</html>
